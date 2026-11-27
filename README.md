@@ -6,6 +6,7 @@ Reusable Codex skills maintained for Itukz projects. This repository is private;
 | --- | --- |
 | [`manifest-deploy`](skills/manifest-deploy/SKILL.md) | Prepare a new deployment or redeployment from a successful build and open a manifest PR. |
 | [`itukz-implement`](skills/itukz-implement/SKILL.md) | Implement an Itukz task, validate and review it, and open a PR. |
+| [`github-workflow`](skills/github-workflow/SKILL.md) | Set up stack-specific PR checks and a manual production image build for GHCR. |
 
 The skills do not include project repositories, VPS credentials, SSH keys, or API tokens. `itukz-implement` needs the relevant project and task context; `manifest-deploy` needs the separate `itukz/manifest-deploy` repository and a successful build.
 
@@ -18,7 +19,7 @@ git clone https://github.com/itukz/skills.git
 cd skills
 target="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$target"
-for skill in manifest-deploy itukz-implement; do
+for skill in manifest-deploy itukz-implement github-workflow; do
   if [ -e "$target/$skill" ]; then
     echo "Skipping existing skill: $target/$skill"
   else
@@ -34,7 +35,7 @@ git clone https://github.com/itukz/skills.git
 Set-Location skills
 $skillsRoot = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'skills' } else { Join-Path $env:USERPROFILE '.codex\skills' }
 New-Item -ItemType Directory -Path $skillsRoot -Force | Out-Null
-foreach ($skillName in @('manifest-deploy', 'itukz-implement')) {
+foreach ($skillName in @('manifest-deploy', 'itukz-implement', 'github-workflow')) {
   $destination = Join-Path $skillsRoot $skillName
   if (Test-Path -LiteralPath $destination) {
     Write-Warning "Skipping existing skill: $destination"
